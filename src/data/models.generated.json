@@ -1,7 +1,7 @@
 {
     "source": "OpenRouter",
     "sourceUrl": "https://openrouter.ai/api/v1/models",
-    "generatedAt": "2026-11-21T21:12:21.001Z",
+    "generatedAt": "2026-12-08T02:59:15.237Z",
     "models": [
         {
             "id": "openai/gpt-6.2-astra-pro",
@@ -26,6 +26,12 @@
             "name": "GPT-6.2 Sol",
             "provider": "chatgpt",
             "created": 1794938371
+        },
+        {
+            "id": "openai/gpt-5.6-cyber",
+            "name": "GPT-5.6 Cyber",
+            "provider": "chatgpt",
+            "created": 1793287256
         },
         {
             "id": "openai/gpt-6.1-terra-pro",
@@ -256,16 +262,28 @@
             "created": 1715558400
         },
         {
-            "id": "openai/gpt-4",
-            "name": "GPT-4",
-            "provider": "chatgpt",
-            "created": 1685232000
-        },
-        {
             "id": "anthropic/claude-fable-5.2",
             "name": "Fable 5.2",
             "provider": "claude",
             "created": 1794253781
+        },
+        {
+            "id": "anthropic/claude-mythos-5.2",
+            "name": "Mythos 5.2",
+            "provider": "claude",
+            "created": 1794189415
+        },
+        {
+            "id": "anthropic/claude-mythos-5",
+            "name": "Mythos 5",
+            "provider": "claude",
+            "created": 1793287254
+        },
+        {
+            "id": "anthropic/claude-mythos-5.1",
+            "name": "Mythos 5.1",
+            "provider": "claude",
+            "created": 1793287252
         },
         {
             "id": "anthropic/claude-haiku-5.5",
@@ -452,18 +470,6 @@
             "name": "2.5 Flash Lite",
             "provider": "gemini",
             "created": 1753200276
-        },
-        {
-            "id": "google/gemini-2.5-flash",
-            "name": "2.5 Flash",
-            "provider": "gemini",
-            "created": 1750172488
-        },
-        {
-            "id": "google/gemini-2.5-pro",
-            "name": "2.5 Pro",
-            "provider": "gemini",
-            "created": 1750169544
         },
         {
             "id": "google/gemma-3-4b-it",
