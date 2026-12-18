@@ -15,7 +15,7 @@ describe('runtime and workflow contracts', () => {
         const readme = readRepositoryFile('README.md')
 
         assert.equal(packageJson.engines?.node, '^22.13.0 || >=24.0.0')
-        assert.equal(pinnedNode, '22.23.4')
+        assert.equal(pinnedNode, '22.24.0')
         assert.ok(readme.includes(`pins Node ${pinnedNode}`))
         assert.match(
             readme,
