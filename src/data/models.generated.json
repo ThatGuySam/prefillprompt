@@ -1,8 +1,14 @@
 {
     "source": "OpenRouter",
     "sourceUrl": "https://openrouter.ai/api/v1/models",
-    "generatedAt": "2026-12-15T10:49:15.882Z",
+    "generatedAt": "2026-12-21T21:40:27.457Z",
     "models": [
+        {
+            "id": "openai/gpt-6.2-cyber",
+            "name": "GPT-6.2 Cyber",
+            "provider": "chatgpt",
+            "created": 1797888342
+        },
         {
             "id": "openai/gpt-6.3-astra",
             "name": "GPT-6.3 Astra",
@@ -250,6 +256,18 @@
             "created": 1715558400
         },
         {
+            "id": "anthropic/claude-opus-5.6",
+            "name": "Opus 5.6",
+            "provider": "claude",
+            "created": 1797877359
+        },
+        {
+            "id": "anthropic/claude-sonnet-5.6",
+            "name": "Sonnet 5.6",
+            "provider": "claude",
+            "created": 1797877358
+        },
+        {
             "id": "anthropic/claude-fable-5.2",
             "name": "Fable 5.2",
             "provider": "claude",
@@ -362,6 +380,18 @@
             "name": "Opus 4.1",
             "provider": "claude",
             "created": 1754411591
+        },
+        {
+            "id": "google/gemini-helium",
+            "name": "Helium",
+            "provider": "gemini",
+            "created": 1797612338
+        },
+        {
+            "id": "google/lyria-4",
+            "name": "Lyria 4",
+            "provider": "gemini",
+            "created": 1797376078
         },
         {
             "id": "google/gemini-4-neon",
