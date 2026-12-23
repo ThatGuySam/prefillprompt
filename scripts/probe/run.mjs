@@ -1,5 +1,6 @@
 import process from 'node:process'
 import { errorCases, providerTargets, redirectCases, roundTripPrompt } from './cases.mjs'
+import { checkProvider, describeError } from './providers.mjs'
 
 const args = process.argv.slice(2)
 const flag = name => args.includes(`--${name}`)
@@ -35,7 +36,7 @@ async function check(group, name, run) {
         record(group, name, outcome?.warn ? 'warn' : 'pass', outcome?.warn ?? '')
     }
     catch (error) {
-        record(group, name, 'fail', error instanceof Error ? error.message : String(error))
+        record(group, name, 'fail', describeError(error))
     }
 }
 
@@ -109,16 +110,15 @@ await check('site', 'model catalog endpoint returns models', async () => {
 
 if (flag('providers')) {
     for (const target of providerTargets) {
-        await check('provider', `${target.provider} destination reachable`, async () => {
-            const response = await get(target.url)
-            if (response.status === 404 || response.status >= 500) {
-                throw new Error(`${target.url} returned ${response.status}`)
-            }
-            if (response.status === 403 || response.status === 429) {
-                return { warn: `${response.status} (bot check; reachability only, parameters unverified)` }
-            }
-        })
+        await check('provider', `${target.provider} destination reachable`, () => checkProvider(target.url, get))
     }
+    // One provider can be down or blocking us. All of them at once means the
+    // probe cannot see anything, so its warnings are worthless.
+    await check('provider', 'at least one provider is reachable', () => {
+        if (results.filter(result => result.group === 'provider').every(result => result.status === 'warn')) {
+            throw new Error('every provider was unreachable, so the probe itself is probably broken')
+        }
+    })
 }
 
 const icon = { pass: 'PASS', fail: 'FAIL', warn: 'WARN' }
