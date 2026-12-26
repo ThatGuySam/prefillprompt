@@ -78,7 +78,9 @@ describe('ci check routing', () => {
         const contract = step('Check documented runtime contract')
         assert.match(contract, /\n\s+if: steps\.scope\.outputs\.scope == 'docs'\n/)
         assert.match(contract, /run: node scripts\/check-readme\.mjs/)
-        assert.doesNotMatch(step('Set up Node'), /cache:/)
+        assert.doesNotMatch(step('Set up Node'), /\n\s+cache:/)
+        assert.match(step('Set up Node'), /package-manager-cache: false/)
+        assert.match(step('Restore pnpm cache'), /\n\s+cache: pnpm/)
     })
 
     it('keeps the docs contract test free of installed packages', () => {
