@@ -8,7 +8,7 @@ Read [PROJECT.md](PROJECT.md) for commands, deployment boundaries, and the catal
 - Create or switch to a branch, worktree, or detached checkout only when a human requests it explicitly. Keep approved branches short-lived. See [Trunk policy](docs/workflows/trunk-policy.md) for setup and grants.
 - Open a pull request when the user requests one. The scheduled catalog workflow has a documented exception for generated data.
 - Keep unfinished user-visible behavior behind a default-off build flag if it can safely coexist with production behavior. See [Feature flags](README.md#feature-flags).
-- Inspect Git status and diffs before editing or staging. Preserve unrelated work, stage explicit paths, and reconcile divergence on `main`. Run `pnpm check` and the staged `prek` guards before committing. Keep the Git hooks enabled and use fast-forward pushes.
+- Inspect Git status and diffs before editing or staging. Preserve unrelated work, stage explicit paths, and reconcile divergence on `main`. Run `pnpm check:staged` and the staged `prek` guards before committing. Keep the Git hooks enabled and use fast-forward pushes.
 - A commit, push, preview upload, and production rollout each have distinct effects. Verify and report each state separately. Obtain authorization for external effects that the task does not already require.
 
 ## Verify claims and protect data

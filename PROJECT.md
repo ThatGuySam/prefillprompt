@@ -10,6 +10,7 @@ PrefillPrompt builds shareable prompt links. Nuxt and Nitro run on Cloudflare Wo
 - Run one test with `node --import tsx --test test/<name>.test.ts`. Run lint for specific paths with `pnpm exec eslint <paths>`.
 - Run `pnpm check` for lint, type checking, tests, and the Cloudflare build. The build writes local output and does not publish it.
 - Run `node --import tsx --test test/git-policy.test.ts` to exercise the Git guards in disposable repositories.
+- Run `pnpm check:staged` before a commit. The selector uses the Git index locally and the event base in CI. Prose gets whitespace checks and the README runtime contract. Code, public assets, mixed changes and missing history get the full check. The secret scan runs independently.
 
 ## Publication and recovery
 
