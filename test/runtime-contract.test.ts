@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
+import { checkReadme } from '../scripts/check-readme.mjs'
 
 function readRepositoryFile(path: string) {
     return readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -8,20 +9,7 @@ function readRepositoryFile(path: string) {
 
 describe('runtime and workflow contracts', () => {
     it('declares the Node range required by the frozen toolchain', () => {
-        const packageJson = JSON.parse(readRepositoryFile('package.json')) as {
-            engines?: { node?: string }
-        }
-        const pinnedNode = readRepositoryFile('.node-version').trim()
-        const readme = readRepositoryFile('README.md')
-
-        assert.equal(packageJson.engines?.node, '^22.13.0 || >=24.0.0')
-        assert.equal(pinnedNode, '22.24.0')
-        assert.ok(readme.includes(`pins Node ${pinnedNode}`))
-        assert.match(
-            readme,
-            /requires Node 22\.13 or newer within the Node 22 release line, or Node 24 and newer/,
-        )
-        assert.doesNotMatch(readme, /requires Node 22 or newer/)
+        checkReadme(readRepositoryFile)
     })
 
     it('enables pnpm before setup-node attempts to restore its cache', () => {
@@ -31,11 +19,13 @@ describe('runtime and workflow contracts', () => {
         ]) {
             const workflow = readRepositoryFile(path)
             const enablePnpm = workflow.indexOf('run: corepack enable')
-            const setupNode = workflow.search(/uses: actions\/setup-node@[a-f0-9]{40}\b/)
+            const cache = workflow.indexOf('cache: pnpm')
+            const setupNode = workflow.lastIndexOf('uses: actions/setup-node@', cache)
 
             assert.ok(enablePnpm >= 0, `${path} must enable pnpm`)
-            assert.ok(setupNode >= 0, `${path} must set up Node`)
-            assert.ok(enablePnpm < setupNode, `${path} must enable pnpm before setup-node`)
+            assert.ok(cache > setupNode && setupNode >= 0, `${path} must set up Node with a pnpm cache`)
+            assert.match(workflow.slice(setupNode, cache), /^uses: actions\/setup-node@[a-f0-9]{40}\b/)
+            assert.ok(enablePnpm < setupNode, `${path} must enable pnpm before restoring the cache`)
         }
     })
 

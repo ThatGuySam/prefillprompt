@@ -8,7 +8,7 @@ on:
     workflow_dispatch:
 
 concurrency:
-    group: guardrails-${{ github.ref }}
+    group: guardrails-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
     cancel-in-progress: true
 
 permissions:

@@ -19,6 +19,7 @@
         "build": "nuxt build",
         "build:cloudflare": "nuxi cleanup && nuxt build --preset=cloudflare-module",
         "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build:cloudflare",
+        "check:staged": "node scripts/check-staged.mjs",
         "deploy:blue": "node scripts/scanner/build-deep.mjs --check && pnpm build:cloudflare && wrangler --cwd=.output versions upload --preview-alias blue",
         "deploy:preview": "node scripts/scanner/build-deep.mjs --check && pnpm build:cloudflare && wrangler --cwd=.output versions upload --preview-alias launch",
         "dev": "nuxt dev",

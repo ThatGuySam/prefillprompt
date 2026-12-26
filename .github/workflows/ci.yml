@@ -6,8 +6,12 @@ on:
             - main
     pull_request:
 
+# Each push to main is scoped against its own previous commit, so every push
+# needs its own run. Sharing a group would let a prose push cancel or replace
+# the full check of the code push before it. A pull request is always scoped
+# against its base, so only its newest run matters.
 concurrency:
-    group: ci-${{ github.ref }}
+    group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
     cancel-in-progress: true
 
 permissions:
@@ -21,19 +25,46 @@ jobs:
             - name: Check out repository
               uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
               with:
+                  fetch-depth: 0
                   persist-credentials: false
 
+            - name: Set up Node
+              uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version-file: .node-version
+
+            - name: Choose check scope
+              id: scope
+              shell: bash
+              env:
+                  BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+              run: |
+                  scope="$(node scripts/ci-scope.mjs --base "$BASE")"
+                  case "$scope" in
+                    docs|full) echo "scope=$scope" >> "$GITHUB_OUTPUT" ;;
+                    *) echo "Unexpected check scope: $scope" >&2; exit 1 ;;
+                  esac
+                  echo "Check scope: $scope"
+
+            - name: Check documented runtime contract
+              if: steps.scope.outputs.scope == 'docs'
+              run: node scripts/check-readme.mjs
+
             - name: Enable pnpm
+              if: steps.scope.outputs.scope != 'docs'
               run: corepack enable
 
-            - name: Set up Node
+            - name: Restore pnpm cache
+              if: steps.scope.outputs.scope != 'docs'
               uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
               with:
                   node-version-file: .node-version
                   cache: pnpm
 
             - name: Install dependencies
+              if: steps.scope.outputs.scope != 'docs'
               run: pnpm install --frozen-lockfile
 
             - name: Run launch checks
+              if: steps.scope.outputs.scope != 'docs'
               run: pnpm check
