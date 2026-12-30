@@ -35,19 +35,19 @@
     },
     "dependencies": {
         "@huggingface/tokenizers": "0.2.0",
-        "nuxt": "^3.17.6",
+        "nuxt": "^3.21.11",
         "onnxruntime-web": "1.31.1",
         "qrcode": "^1.5.4",
-        "vue": "^3.4.27"
+        "vue": "^3.5.48"
     },
     "devDependencies": {
-        "@antfu/eslint-config": "^9.2.0",
+        "@antfu/eslint-config": "^9.5.1",
         "@types/eslint": "~9.6.1",
         "@types/qrcode": "^1.5.6",
-        "eslint": "^10.8.0",
+        "eslint": "^10.17.0",
         "tsx": "4.20.6",
         "typescript": "~5.8.3",
-        "vue-tsc": "~2.2.10",
-        "wrangler": "^4.115.0"
+        "vue-tsc": "~2.2.12",
+        "wrangler": "^4.176.1"
     }
 }
